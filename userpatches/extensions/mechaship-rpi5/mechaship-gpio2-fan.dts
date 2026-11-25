@@ -1,0 +1,57 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			gpio2_pwm: pwm-gpio2 {
+				compatible = "pwm-gpio";
+				#pwm-cells = <3>;
+				gpios = <&rp1_gpio 2 0>;
+			};
+
+			gpio2_fan: pwm-fan-gpio2 {
+				compatible = "pwm-fan";
+				#cooling-cells = <2>;
+				pwms = <&gpio2_pwm 0 41566 0>;
+				cooling-levels = <0 75 125 175 250>;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&i2c_arm>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@2 {
+		target = <&cooling_maps>;
+		__overlay__ {
+			gpio2-tepid {
+				trip = <&cpu_tepid>;
+				cooling-device = <&gpio2_fan 1 1>;
+			};
+			gpio2-warm {
+				trip = <&cpu_warm>;
+				cooling-device = <&gpio2_fan 2 2>;
+			};
+			gpio2-hot {
+				trip = <&cpu_hot>;
+				cooling-device = <&gpio2_fan 3 3>;
+			};
+			gpio2-vhot {
+				trip = <&cpu_vhot>;
+				cooling-device = <&gpio2_fan 4 4>;
+			};
+			gpio2-melt {
+				trip = <&cpu_crit>;
+				cooling-device = <&gpio2_fan 4 4>;
+			};
+		};
+	};
+};

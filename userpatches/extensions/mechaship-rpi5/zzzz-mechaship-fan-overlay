@@ -1,0 +1,7 @@
+#!/bin/sh
+
+set -eu
+
+overlays=/boot/firmware/overlays
+[ -d "${overlays}" ] || exit 0
+cp /usr/local/share/mechaship/mechaship-gpio2-fan.dtbo "${overlays}/"

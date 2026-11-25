@@ -1,0 +1,12 @@
+# Main circuit
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{interface}=="MechaShip Motherboard CDC", ATTRS{bInterfaceNumber}=="00", MODE="0666", GROUP="dialout", SYMLINK+="ttyUROS"
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{interface}=="MechaShip Motherboard CDC", ATTRS{bInterfaceNumber}=="02", MODE="0666", GROUP="dialout", SYMLINK+="ttyMCU"
+
+# GNSS (GPS), LiDAR and IMU use the MechaShip v26.09b USB identities.
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ATTRS{idVendor}=="1a86", MODE="0666", GROUP="dialout", SYMLINK+="ttyGPS"
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{bcdDevice}=="0300", MODE="0666", GROUP="dialout", SYMLINK+="ttyLiDAR"
+SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{bcdDevice}=="0100", MODE="0666", GROUP="dialout", SYMLINK+="ttyIMU"
+
+# Filter out the Pi's platform video nodes (ISP, codec and CSI).
+SUBSYSTEM=="video4linux", KERNEL=="video*", SUBSYSTEMS=="usb", ATTR{index}=="0", MODE="0666", SYMLINK+="videoRGBCAMERA0"
+SUBSYSTEM=="video4linux", KERNEL=="video*", SUBSYSTEMS=="usb", ATTR{index}=="1", MODE="0666", SYMLINK+="videoRGBCAMERA1"
