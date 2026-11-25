@@ -23,6 +23,8 @@ MECHASHIP_VARIANT=v27.01b ./tools/build-image.sh COMPRESS_OUTPUTIMAGE=xz,sha
 
 `v27.01b`는 Armbian 안정판 APT의 커널과 DTB를 `26.8.3`으로 고정합니다. 이미지에서 두 패키지는 보류 상태로 설치됩니다. [Armbian 패키지 목록](https://docs.armbian.com/status/package-repository/)
 
+MechaShip은 GPIO 헤더의 5 V 전원 핀으로 5 V에서 5 A 이상을 공급할 수 있는 전원을 사용합니다. `v27.01b`는 Pi 5에서 `usb_max_current_enable=1`로 USB 전류 한도를 높입니다. [Raspberry Pi 전원 문서](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#typical-power-requirements)
+
 Pi 5의 GPIO2(물리 핀 3)는 온보드 팬과 같은 온도 기준과 듀티 단계를 사용합니다. GPIO2는 약 24 kHz의 소프트웨어 PWM을 출력합니다. 이 설정은 40핀 헤더의 I²C를 끕니다. 팬에는 별도 전원과 3.3 V 신호에 맞는 입력 회로를 사용합니다.
 
 ### Pi 5 실기기 검증
@@ -31,6 +33,8 @@ Pi 5의 GPIO2(물리 핀 3)는 온보드 팬과 같은 온도 기준과 듀티 �
 2. 테스트 계정 `ubuntu`의 초기 암호는 `ubuntu`입니다. 첫 로그인에서 암호를 변경하고 `cat /proc/cmdline`, `systemctl status serial-getty@ttyAMA0.service`, `zgrep '^CONFIG_USB_ACM=' /proc/config.gz`로 부트 설정과 ACM 모듈 구성을 확인합니다.
 3. 실제 주변기기를 연결해 `/dev/ttyUROS`, `/dev/ttyMCU`, `/dev/ttyGPS`, `/dev/ttyLiDAR`, `/dev/ttyIMU`, `/dev/videoRGBCAMERA0`의 대상과 USB 속성을 `udevadm info`로 확인합니다. `ros2 launch mechaship_bringup mechaship_bringup.launch.py`로 카메라 영상과 센서 토픽을 확인합니다. 재부팅 후 콘솔 로그인과 장치 인식을 다시 확인합니다.
 4. 온보드 팬을 연결합니다. 부하가 올라갈 때 온보드 팬 속도와 GPIO2의 주파수 및 듀티를 함께 측정합니다.
+
+테스트 Pi 5에서 재부팅 후 `vcgencmd get_config usb_max_current_enable`은 `1`을 반환했습니다. TG15를 같은 허브 포트에 다시 연결한 뒤 C920은 약 47초 동안 30 fps를 유지했습니다. Pi 5는 LiDAR, GPS, IMU, MCU를 인식했습니다. 과전류 카운터는 0이었습니다.
 
 실기기 검증을 통과한 동일 이미지와 SHA-256을 배포합니다. Rock 5A와 5C는 각 보드의 실기기 검증 후 상태를 갱신합니다.
 

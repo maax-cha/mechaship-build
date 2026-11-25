@@ -58,6 +58,7 @@ function pre_umount_final_image__900_mechaship_rpi5_boot() {
 
 		[pi5]
 		enable_uart=1
+		usb_max_current_enable=1
 		dtoverlay=uart0-pi5
 		dtoverlay=mechaship-gpio2-fan
 
