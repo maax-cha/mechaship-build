@@ -23,7 +23,6 @@ if [[ "${MECHASHIP_USER}" != "ubuntu" ]]; then
 		/etc/systemd/system/mechaship_power_off.service
 fi
 
-apt_install python3-pip python3-venv socat iw
 python3 -m venv "${service_home}/venv"
 "${service_home}/venv/bin/pip" install \
 	-r "${service_home}/requirements.txt"

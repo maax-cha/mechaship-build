@@ -1,0 +1,14 @@
+[Unit]
+Description=Repair backup GPT header after first-boot root expansion
+DefaultDependencies=no
+After=local-fs.target armbian-resize-filesystem.service
+Before=basic.target
+ConditionPathExists=!/var/lib/mechaship/gpt-repaired
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mechaship-repair-gpt
+TimeoutStartSec=2min
+
+[Install]
+WantedBy=basic.target

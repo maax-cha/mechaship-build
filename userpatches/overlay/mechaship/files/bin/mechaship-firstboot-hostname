@@ -1,0 +1,40 @@
+#!/bin/bash
+
+set -eu
+
+state_dir="/var/lib/mechaship"
+state_file="${state_dir}/hostname-initialized"
+template_file="/etc/hostname.tpl"
+service_file="/etc/systemd/system/mechaship-firstboot-hostname.service"
+script_file="/usr/local/sbin/mechaship-firstboot-hostname"
+
+cleanup_firstboot_hostname() {
+	systemctl disable mechaship-firstboot-hostname.service >/dev/null 2>&1 || true
+	rm -f "${service_file}" "${script_file}"
+	systemctl daemon-reload >/dev/null 2>&1 || true
+}
+
+if [[ -e "${state_file}" ]]; then
+	cleanup_firstboot_hostname
+	exit 0
+fi
+
+prefix="mechaship-"
+if [[ -s "${template_file}" ]]; then
+	prefix="$(tr -d '\r\n' < "${template_file}")"
+fi
+
+suffix="$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 6)"
+hostname="${prefix}${suffix}"
+
+echo "${hostname}" > /etc/hostname
+hostname "${hostname}" || true
+hostnamectl set-hostname "${hostname}" || true
+
+if command -v setcap >/dev/null 2>&1 && [[ -x /usr/bin/ping ]]; then
+	setcap cap_net_raw+ep /usr/bin/ping || true
+fi
+
+install -d -m 0755 "${state_dir}"
+touch "${state_file}"
+cleanup_firstboot_hostname

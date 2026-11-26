@@ -1,0 +1,10 @@
+&pwm15 {
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm15m3_pins>;
+	status = "okay";
+};
+
+&fan0 {
+	cooling-levels = <0 50 101 152 204 255>;
+	pwms = <&pwm15 0 10000 0>;
+};

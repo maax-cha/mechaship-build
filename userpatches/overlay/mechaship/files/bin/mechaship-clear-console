@@ -1,0 +1,16 @@
+#!/bin/sh
+
+tty_name="${1:-tty1}"
+
+case "${tty_name}" in
+	tty[0-9]*)
+		;;
+	*)
+		exit 0
+		;;
+esac
+
+tty_path="/dev/${tty_name}"
+if [ -w "${tty_path}" ]; then
+	printf '\033c\033[3J\033[H\033[2J' > "${tty_path}"
+fi

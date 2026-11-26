@@ -1,0 +1,14 @@
+[Unit]
+Description=Initialize Mechaship hostname
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target systemd-hostnamed.service
+Wants=network-pre.target
+ConditionPathExists=!/var/lib/mechaship/hostname-initialized
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mechaship-firstboot-hostname
+
+[Install]
+WantedBy=sysinit.target

@@ -13,7 +13,7 @@ deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive
 EOF
 
 apt_update
-apt_install ros-jazzy-ros-base ros-dev-tools python3-pip
+apt_install ros-jazzy-ros-base ros-dev-tools
 python3 -m pip config set global.break-system-packages true
 run_as_mechaship_user "python3 -m pip config set global.break-system-packages true"
 

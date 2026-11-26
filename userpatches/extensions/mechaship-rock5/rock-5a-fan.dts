@@ -1,0 +1,16 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "radxa,rock-5a";
+};
+
+/include/ "fan-common.dtsi"
+
+&soc_thermal {
+	cooling-maps {
+		map5 {
+			cooling-device = <&fan0 5 5>;
+		};
+	};
+};

@@ -11,25 +11,7 @@ fi
 use_internal_apt_mirrors
 
 apt_update
-apt_install \
-	adduser \
-	build-essential \
-	ca-certificates \
-	cmake \
-	curl \
-	git \
-	gnupg \
-	lsb-release \
-	net-tools \
-	network-manager \
-	python3-pip \
-	python3-venv \
-	software-properties-common \
-	sudo
-
 apt-get -y upgrade
-
-apt_install locales
 
 locale-gen en_US.UTF-8
 update-locale LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8

@@ -1,0 +1,8 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "radxa,rock-5c";
+};
+
+/include/ "fan-common.dtsi"
