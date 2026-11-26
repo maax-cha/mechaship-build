@@ -19,7 +19,7 @@
 MECHASHIP_VARIANT=v27.01b ./tools/build-image.sh COMPRESS_OUTPUTIMAGE=img,sha
 ```
 
-이미지와 SHA-256 체크섬은 `output/images/`에 생성됩니다. 래퍼는 `MECHASHIP_VARIANT`를 생략하면 기존과 같이 `v26.01b`를 선택합니다. Pi 5는 내장 Wi-Fi 인터페이스 `wlan0`에 `mechaship` 연결 프로필을 사용합니다. 주변기기 규칙은 `v26.09b`의 USB 식별자를 기준으로 하며 카메라 규칙은 USB 비디오 장치에 적용합니다. RKNN 기반 `mechaship_yolov8`은 Pi 빌드에서 제외됩니다. CPU 추론 백엔드는 별도 이식 대상입니다.
+이미지와 SHA-256 체크섬은 `output/images/`에 생성됩니다. 래퍼는 `MECHASHIP_VARIANT`를 생략하면 기존과 같이 `v26.01b`를 선택합니다. Pi 5는 내장 Wi-Fi 인터페이스 `wlan0`에 `mechaship` 연결 프로필을 사용합니다. 주변기기 규칙은 `v26.09b`의 USB 식별자를 기준으로 하며 카메라 규칙은 USB 비디오 장치에 적용합니다. Pi 빌드는 NCNN 런타임을 설치합니다. 현재 고정한 MechaShip 커밋의 `mechaship_yolov8`은 RKNN만 지원하므로 Pi 빌드에서 제외합니다.
 
 `v27.01b`는 Armbian 안정판 APT에서 미리 빌드한 legacy 커널과 DTB를 설치합니다. 두 패키지의 버전을 `26.8.3`으로 고정합니다. [Armbian 패키지 목록](https://docs.armbian.com/status/package-repository/)
 

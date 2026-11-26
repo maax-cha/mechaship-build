@@ -42,6 +42,7 @@ source "${variant_config}"
 
 : "${MECHASHIP_UDEV_RULE:?MECHASHIP_UDEV_RULE is required}"
 : "${MECHASHIP_REPO_BRANCH:?MECHASHIP_REPO_BRANCH is required}"
+: "${MECHASHIP_REPO_COMMIT:?MECHASHIP_REPO_COMMIT is required}"
 : "${MECHASHIP_BOARD:?MECHASHIP_BOARD is required}"
 
 if [[ "${BOARD:-}" != "${MECHASHIP_BOARD}" ]]; then
