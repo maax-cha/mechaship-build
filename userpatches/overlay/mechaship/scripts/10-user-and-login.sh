@@ -26,9 +26,9 @@ install_file 0755 "${MECHASHIP_OVERLAY}/files/bin/mechaship-clear-console" /usr/
 install_file 0644 "${MECHASHIP_OVERLAY}/files/systemd/getty@tty1.service.d/10-mechaship-clear.conf" /etc/systemd/system/getty@tty1.service.d/10-mechaship-clear.conf
 
 if [[ -n "${MECHASHIP_NETPLAN_FILE:-}" ]]; then
-	install -D -m 0600 \
-		"${MECHASHIP_OVERLAY}/files/netplan/${MECHASHIP_NETPLAN_FILE}" \
-		"/etc/netplan/${MECHASHIP_NETPLAN_FILE}"
+	wifi_profile="/etc/netplan/90-mechaship-wifi.yaml"
+	install_file 0600 "${MECHASHIP_OVERLAY}/files/netplan/${MECHASHIP_NETPLAN_FILE}" "${wifi_profile}"
+	sed -i "s/@WIFI_INTERFACE@/${MECHASHIP_WIFI_INTERFACE}/" "${wifi_profile}"
 fi
 
 if [[ -d /etc/cloud/cloud.cfg.d ]]; then

@@ -4,7 +4,7 @@ network:
     NM-370a22f3-2193-441b-9174-c1be89b425f2:
       renderer: NetworkManager
       match:
-        name: "wlan0"
+        name: "@WIFI_INTERFACE@"
       dhcp4: true
       dhcp6: true
       access-points:
