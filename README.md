@@ -9,19 +9,19 @@
 
 | Flavor | 보드 | Armbian 설정 | 실기기 상태 |
 |:--|:--|:--|:--|
-| `v27.01b` | Raspberry Pi 5 8GB | `rpi4b / current` (Linux 6.18.44) | 우선 검증 대상 |
+| `v27.01b` | Raspberry Pi 5 8GB | `rpi4b / legacy` (Linux 6.12.103) | C920 실기 검증 |
 | `v26.01b`, `v26.06a` | Rock 5A | `rock-5a / vendor` | **테스트 필요** |
 | `v26.09b` | Rock 5C | `rock-5c / vendor` | **테스트 필요** |
 
 빌드 호스트는 Debian 13 계열 또는 Docker가 가능한 Linux를 사용합니다. Pi 5 이미지는 다음과 같이 빌드합니다.
 
 ```bash
-MECHASHIP_VARIANT=v27.01b ./tools/build-image.sh COMPRESS_OUTPUTIMAGE=xz,sha
+MECHASHIP_VARIANT=v27.01b ./tools/build-image.sh COMPRESS_OUTPUTIMAGE=img,sha
 ```
 
 이미지와 SHA-256 체크섬은 `output/images/`에 생성됩니다. 래퍼는 `MECHASHIP_VARIANT`를 생략하면 기존과 같이 `v26.01b`를 선택합니다. Pi 5 flavor는 Armbian 기본 네트워크 설정을 사용합니다. 주변기기 규칙은 `v26.09b`의 USB 식별자를 기준으로 하며 카메라 규칙은 USB 비디오 장치에 적용합니다. RKNN 기반 `mechaship_yolov8`은 Pi 빌드에서 제외됩니다. CPU 추론 백엔드는 별도 이식 대상입니다.
 
-`v27.01b`는 Armbian 안정판 APT의 커널과 DTB를 `26.8.3`으로 고정합니다. 이미지에서 두 패키지는 보류 상태로 설치됩니다. [Armbian 패키지 목록](https://docs.armbian.com/status/package-repository/)
+`v27.01b`는 Armbian 안정판 APT에서 미리 빌드한 legacy 커널과 DTB를 설치합니다. 두 패키지의 버전을 `26.8.3`으로 고정합니다. [Armbian 패키지 목록](https://docs.armbian.com/status/package-repository/)
 
 MechaShip은 GPIO 헤더의 5 V 전원 핀으로 5 V에서 5 A 이상을 공급할 수 있는 전원을 사용합니다. `v27.01b`는 Pi 5에서 `usb_max_current_enable=1`로 USB 전류 한도를 높입니다. [Raspberry Pi 전원 문서](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#typical-power-requirements)
 

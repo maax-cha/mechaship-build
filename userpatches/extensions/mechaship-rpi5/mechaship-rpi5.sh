@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 MECHASHIP_RPI5_APT_VERSION="26.8.3"
-MECHASHIP_RPI5_KERNEL_VERSION="6.18.44"
+MECHASHIP_RPI5_KERNEL_VERSION="6.12.103"
 
 function user_config__mechaship_rpi5_kernel() {
 	KERNELSOURCE=none
@@ -10,9 +10,9 @@ function user_config__mechaship_rpi5_kernel() {
 
 function post_install_kernel_debs__mechaship_rpi5_kernel() {
 	local repo="${SDCARD}/etc/apt/sources.list.d/armbian.sources"
-	local kernel_package=linux-image-current-bcm2711
-	local dtb_package=linux-dtb-current-bcm2711
-	local abi="${MECHASHIP_RPI5_KERNEL_VERSION}-current-bcm2711"
+	local kernel_package="linux-image-${BRANCH}-bcm2711"
+	local dtb_package="linux-dtb-${BRANCH}-bcm2711"
+	local abi="${MECHASHIP_RPI5_KERNEL_VERSION}-${BRANCH}-bcm2711"
 
 	mv "${repo}.disabled" "${repo}"
 	do_with_retries 3 chroot_sdcard_apt_get_update
@@ -21,6 +21,7 @@ function post_install_kernel_debs__mechaship_rpi5_kernel() {
 	mv "${repo}" "${repo}.disabled"
 
 	if [[ ! -s "${SDCARD}/boot/vmlinuz-${abi}" ||
+		! -s "${SDCARD}/usr/lib/linux-image-${abi}/broadcom/bcm2712-rpi-5-b.dtb" ||
 		! -s "${SDCARD}/usr/lib/linux-image-${abi}/overlays/uart0-pi5.dtbo" ]]; then
 		exit_with_error "Unexpected Armbian Pi 5 kernel or DTB" "${abi}"
 	fi
